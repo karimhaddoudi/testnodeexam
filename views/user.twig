@@ -4,13 +4,18 @@
     </head>
     <body>
         <label for="">Message:</label>
-        <input type="text" id="msg">
+        <input type="text" id="msg" onkeyup="typing()">
         <input type="submit" onclick="send()">
 
     </body>
     <script>
+    
         const socket=io.connect()
-        socket.on('msg',(data)=>{
+        socket.on('max',(data)=>{
+           alert("salaire sup:"+data)
+
+        })
+         socket.on('typ',(data)=>{
             console.log(data)
             p=document.createElement("p")
             p.innerText=data
@@ -20,14 +25,17 @@
         socket.on('msg1',(data)=>{
             console.log(data)
             p=document.createElement("p")
-            p.innerText=data
+            p.innerText=data.name +":"+data.msg
             document.body.append(p)
 
         })
         x=document.getElementById('msg')
         function send(){
-            socket.emit('msg1',x.value)
+            socket.emit('msg1',{name:name,msg:x.value})
 
+        }
+        function typing(){
+            socket.emit('typ',"...")
         }
     </script>
 </html>

@@ -1,14 +1,14 @@
 const yup=require('yup');
 
+// create function to validate employe(controle de saisie req.body) with yup
 
-async function validateUser(req, res,next) {
+async function validateEmploye(req, res,next) {
     try {
         
         const schema =yup.object().shape({
-        name: yup.string().matches(/^[A-Z][A-za-z]/).required(),
-        email:yup.string().matches(/^[A-Za-z]+@esprit.tn+$/, "l'email est avec @espit.tn").required(),
-        phone:yup.number().min(8).required(),
-        password:yup.number().required(), //.matches(/^[A-Za-z0-9*,-]/
+        
+        rank:yup.string().matches(/^[1-3]$/).required(),//matches(/^[0-9]{8}$/)
+       
         });
         await schema.validate(req.body);
         next();
@@ -17,5 +17,7 @@ async function validateUser(req, res,next) {
         res.send(error)
     }
     
+
 } 
-module.exports={validateUser}
+
+module.exports={validateEmploye}
